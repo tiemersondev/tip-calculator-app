@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0"
+    />
+    <title>Tip Calculator App | Splitter</title>
+
+    <!-- Google Font: Space Mono -->
+    <link
+      rel="preconnect"
+      href="https://fonts.googleapis.com"
+    />
+    <link
+      rel="preconnect"
+      href="https://fonts.gstatic.com"
+      crossorigin
+    />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@700&display=swap"
+      rel="stylesheet"
+    />
+
+    <link rel="stylesheet" href="css/style.css" />
+  </head>
+  <body>
+    <main class="app">
+      <header class="app__header" aria-label="Splitter tip calculator">
+        <h1 class="logo" aria-label="Splitter">
+          <span class="logo__line">SPLI</span>
+          <span class="logo__line">TTER</span>
+        </h1>
+      </header>
+
+      <section class="card app__card" aria-label="Tip calculator">
+        <!-- Left side: Inputs -->
+        <section
+          class="card__panel card__panel--inputs"
+          aria-label="Inputs"
+        >
+          <form class="form" autocomplete="off">
+            <!-- Bill -->
+            <div class="form__group">
+              <div class="form__label-row">
+                <label for="bill" class="form__label">Bill</label>
+              </div>
+
+              <div class="input input--icon">
+                <span
+                  class="input__icon"
+                  aria-hidden="true"
+                >
+                  $
+                </span>
+                <input
+                  id="bill"
+                  name="bill"
+                  class="input__field"
+                  type="number"
+                  min="0"
+                  step="0.01"
+                  inputmode="decimal"
+                  placeholder="0"
+                  aria-describedby="bill-description"
+                />
+              </div>
+              <p
+                id="bill-description"
+                class="sr-only"
+              >
+                Enter the total bill amount in dollars.
+              </p>
+            </div>
+
+            <!-- Select Tip % -->
+            <div class="form__group">
+              <div class="form__label-row">
+                <p class="form__label">Select Tip %</p>
+              </div>
+
+              <div class="tip-grid" role="group" aria-label="Select tip percentage">
+                <button
+                  type="button"
+                  class="btn tip-btn"
+                  data-tip="5"
+                >
+                  5%
+                </button>
+                <button
+                  type="button"
+                  class="btn tip-btn"
+                  data-tip="10"
+                >
+                  10%
+                </button>
+                <button
+                  type="button"
+                  class="btn tip-btn"
+                  data-tip="15"
+                >
+                  15%
+                </button>
+                <button
+                  type="button"
+                  class="btn tip-btn"
+                  data-tip="25"
+                >
+                  25%
+                </button>
+                <button
+                  type="button"
+                  class="btn tip-btn"
+                  data-tip="50"
+                >
+                  50%
+                </button>
+
+                <!-- Custom tip acts as an input styled like the buttons -->
+                <div class="tip-custom">
+                  <label for="custom-tip" class="sr-only"
+                    >Custom tip percentage</label
+                  >
+                  <input
+                    id="custom-tip"
+                    name="custom-tip"
+                    class="input__field input__field--custom"
+                    type="number"
+                    inputmode="decimal"
+                    min="0"
+                    step="1"
+                    placeholder="Custom"
+                  />
+                </div>
+              </div>
+            </div>
+
+            <!-- Number of People -->
+            <div class="form__group">
+              <div class="form__label-row">
+                <label for="people" class="form__label">Number of People</label>
+                <p
+                  class="form__error-message"
+                  id="people-error"
+                  aria-live="polite"
+                ></p>
+              </div>
+
+              <div class="input input--icon" data-input-people>
+                <span
+                  class="input__icon input__icon--person"
+                  aria-hidden="true"
+                ></span>
+                <input
+                  id="people"
+                  name="people"
+                  class="input__field"
+                  type="number"
+                  min="1"
+                  step="1"
+                  inputmode="numeric"
+                  placeholder="0"
+                />
+              </div>
+            </div>
+          </form>
+        </section>
+
+        <!-- Right side: Results -->
+        <section
+          class="card__panel card__panel--results"
+          aria-label="Results"
+        >
+          <div class="results">
+            <div class="results__row">
+              <div class="results__label">
+                <p class="results__title">Tip Amount</p>
+                <p class="results__subtitle">/ person</p>
+              </div>
+              <div class="results__value" aria-live="polite">
+                <span class="results__currency">$</span>
+                <span id="tip-per-person" class="results__number">0.00</span>
+              </div>
+            </div>
+
+            <div class="results__row">
+              <div class="results__label">
+                <p class="results__title">Total</p>
+                <p class="results__subtitle">/ person</p>
+              </div>
+              <div class="results__value" aria-live="polite">
+                <span class="results__currency">$</span>
+                <span id="total-per-person" class="results__number">0.00</span>
+              </div>
+            </div>
+          </div>
+
+          <button
+            type="button"
+            class="btn btn--reset"
+            id="reset-btn"
+            disabled
+          >
+            RESET
+          </button>
+        </section>
+      </section>
+    </main>
+
+    <script src="js/script.js"></script>
+  </body>
+</html>
